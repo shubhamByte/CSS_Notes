@@ -1,0 +1,163 @@
+/*
+
+PARENT CONTAINER PROPERTIES
+
+1. gap
+2. grid-template-columns
+3. grid-template-rows
+4. justify-content
+5. align-content
+6. align-items
+
+
+
+display: grid;
+
+gap: 10px       -> row-gap: 10px and column-gap: 10px;
+
+grid-template-columns: 100px 200px 20% 10vw;
+                        : 2fr 1fr 1fr 1fr           -> consider it as ratio 2:1:1:1
+                        : repeat(4/auto-fill(jitna columns add ho skta hai), 1fr/10px)
+                        : 200px auto(jitna mil skta hai le lo) auto;
+
+                create 4 columns.
+                defines width of the column
+
+grid-template-rows: defines height of the rows.
+                
+                => there is already some height calculated by rows using box-model(padding, margin etc.)
+
+    if you want to change the default height of the rows use:
+    grid-auto-rows : 25px   -> default height of the rows.
+
+    if you want to set row height of some rows particularly, use grid-template rows
+
+    grid-template-rows: 20px(for 1st row) 15px(for 2nd row) ;
+
+                    all other rows size takes there default value.
+
+- grid-template-columns(also defines no. of columns along with width) but grid-template-rows (doesnt define no. of rows, it can incerase with data)
+
+
+JUSTIFY-CONTENT:        distributes space in horizontal direction.
+    same work as in flex
+    start(instead of flex-start as in flex), center, end
+    space-between, space-around, space-evenly
+
+ALIGN-CONTENT:
+    distributes space in vertical direction between rows.
+    default value is stretch (its normal but its equivalent to stretch) (increases height of each row so that it takes the whole value of parent height)
+
+    other values - start/end/center/space-between/space-around/space-evenly
+
+ALIGN-ITEMS:
+    make every items position start/end/center/baseline inside there respective cell in y-direxn (think of table).
+
+
+CHILD CONTAINER PROPERTIES
+
+JUSTIFY-SELF: (default is stretch)
+    makes the item position start/end/center in x-direction inside its cell (think of table).
+
+ALIGN-SELF: (default is stretch)
+    makes the item position start/end/center inside its cell (think of table).
+
+GRID-COLUMN: (defines range each cell)
+    shortcut for grid-column-start: 1;   (starts from line 1)
+                grid-column-end: 3;
+    grid-column: 1 / 3;
+                : 1 / span 2;  start from line 1 and take two cells.
+                : span 2   ->  spans in two rows.
+
+-  1, 2, 3, 4 represents line1 line2 and line3 etc. it doesnt start from 0. for cell we use span.
+-  last line in the right is also -1 line. so if you wnat from start to end : use 1 / -1
+- if you give grid-column-end value more than the vertical lines there, it will create more columns in the unfilled space with width auto.
+
+
+GRID-ROW:   same as grid-column.
+
+
+GRID-AREA:      shortcut for grid-row and grid-column
+
+    grid-area:  x1 / y1 / x2 / y2;     -> diagonals cordinates based on line number.
+
+
+GRID-TEMPLATE-AREA & grid-area: 
+
+    instead of defining grid template coluns, you can define grid template aeras.
+
+    grid-template-areas: "hdr hdr hdr hdr"
+                        "sbr main main main"
+                        "sbr main main main"
+                        "ftr ftr ftr ftr";
+
+    - same name cells get merged.
+
+    - these names can be assigned to different boxes using
+        grid-area: hdr;
+    - ab wo box hdr wala area ka ho jaega.
+
+    - grid-area is also used this way along with used for cordinates(shrotcut for grid-row and grid-column)
+
+
+
+*/
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    height: 600px;
+    border: 2px solid red;
+    display: grid;
+    row-gap: 20px;
+    column-gap: 5px;
+    /* grid-template-columns: 200px 200px 200px; */
+    /* grid-template-rows: 200px 80px; */
+    /* grid-auto-rows: 150px; */
+    /* justify-content: center; */
+    /* align-content: center; */
+    /* align-items: start; */
+    grid-template-areas: "hdr hdr hdr hdr"
+                         "sbr main main main"
+                         "sbr main main main"
+                         "ftr ftr ftr ftr";
+}
+
+.box {
+    border: 2px solid green;
+    padding: 12px;
+}
+
+#box-1 {
+    grid-area: hdr;
+}
+
+#box-2 {
+    grid-area: sbr;
+}
+
+#box-3 {
+    grid-area: main;
+}
+
+#box-4 {
+    grid-area: ftr;
+}
+
+
+
+#box-5 {
+    background-color: bisque;
+    /* justify-self: center;
+    align-self: center; */
+    /* grid-column-start: 1;
+    grid-column-end: 4; */
+    /* grid-column: 1 / -1;
+    grid-row: 1 / 3;
+    grid-area: 2 / 2/ 3/ 4; */
+}

@@ -1,0 +1,49 @@
+/*
+- div tag is just a container to group elements.
+
+- padding/border formats : t r b l     t/b  r/l    t  r/l  b       t/r/l/b
+
+- USER AGENT STYLESHEET -> its default style sheet comes with the browser.
+- bobdy already have default margin of 8px by user agent stylesheet. you can change it to 0 by overriding it.
+  also every element has been given some margin by default. you can remove it using univeral selectors.
+  *{
+        margin : 0;
+        padding : 0;
+    }
+
+
+- BOX-SIZING
+    height and width defined for the box is only for the content(padding border not included by default)
+    
+    border box includes till border. (margin not included here as well, border width is included.)
+
+    *{
+       box-sizing: border-box; 
+    }
+
+    - first increasing the padding or border-width reduces the content size in border- box (to keep width and height). if the content size becomes 0*0 then box size increases the widht and height given(overrides)
+
+
+for horizontal writing -> margin-block-start == margin-top  && margin-block-end == margin-bottom
+
+margin-block == margin-top && margin-bottom     : 10px   or :10px 20px;
+
+*/
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.box {
+    width: 200px;
+    height: 200px;
+
+    /* syntax for border  */
+    border: 20px solid red;
+
+    padding: 30px;
+    margin: 40px;
+}

@@ -1,0 +1,77 @@
+/*
+to declare a variable start with --
+
+--variable-name: variableValue;
+
+you can reassign the value to the variable.
+
+--variable-name: differentValue;
+
+USING THE VARIABLE
+
+background-color: var(--variable-name, fallbackIfVariableNotWorkForSomeReason(optional))
+
+
+-- variables can be changed by media query or using javascript or directly in some other class or in same class as well.
+
+
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* variable declared here is global because it is root element of html.
+variable declared in parent can be accessed in child because child is in  its scope but not the vice versa. */
+:root {
+    --primary-text-color: #222;
+    --secondary-text-color: #444;
+    --card-background-color: #fff;
+    --background-color: #eee;
+    --default-margin: 30px;
+}
+
+.dark {
+    --primary-text-color: #fff;
+    --secondary-text-color: #ddd;
+    --card-background-color: #333;
+    --background-color: #111;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 40px;
+    background-color: var(--background-color);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-text-color);
+}
+
+.box {
+    /* --my-var: yellow; */
+    padding: var(--default-margin);
+    margin-block: var(--default-margin);
+    background-color: var(--card-background-color);
+    border-radius: var(--default-margin);
+}
+
+h2 {
+    color: var(--primary-text-color);
+    margin-bottom: var(--default-margin);
+    background-color: var(--my-var);
+}
+
+p {
+    color: var(--secondary-text-color)
+}
+
+@media screen and (min-width: 800px) {
+    .container {
+        /* --my-var: pink; */
+    }
+}
+

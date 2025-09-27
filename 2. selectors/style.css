@@ -1,0 +1,72 @@
+
+/* PRIORITY ORDER - !important > ID > CLASS > ELEMENT HTML TAG  */
+
+/* Universal Selector - selects all the elements */
+
+/*
+
+/* 
+Selector Combinators:
+
+Space (x y) - Descendant selector: selects all y elements that are descendants of x.
+Example: div p { ... }
+
+Greater than (x > y) - Child selector: selects all y elements that are direct children of x.
+Example: ul > li { ... }
+
+Comma (x, y) - Grouping selector: selects all x and all y elements separately.
+Example: h1, h2 { ... }
+
+Plus (x + y) - Adjacent sibling selector: selects y element that is immediately after x.
+Example: h2 + p { ... }
+
+Tilde (x ~ y) - General sibling selector: selects all y elements that are siblings after x.
+Example: h2 ~ p { ... }
+*/
+
+
+*/
+
+* {
+    font-family: fantasy;
+}
+
+body {
+    font-size: 24px;
+}
+
+
+/* Pseudo selector - select a particular state of the element  */
+p:hover {
+    font-family: monospace;
+}
+
+/* NESTED SELECTOR  */
+/* parent > child   child is selected  */
+#first>p {
+    color: green;
+}
+
+/* Multiple elements can be selected using ,  */
+#first, #second, #third{
+    color: red;
+}
+
+/* selecting an id  */
+#second {
+    color: blue;
+}
+
+/* selecting a class  */
+.purple {
+    color: purple;
+}
+
+
+/* important keyword overrides all  */
+
+.highlight {
+    background-color: yellow;
+    font-weight: bolder !important;
+    font-style: italic;
+}

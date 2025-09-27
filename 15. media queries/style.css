@@ -1,0 +1,68 @@
+/*
+potrait -> when height > width.
+
+
+width <= 200px    (new syntax)
+max-width: 200px  (older syntax)
+
+width >= 200px    (new syntax)
+min-width: 200px  (older syntax)
+
+min-width -> starts from ,  max-width -> ends at
+
+
+@media === if statment. not else if.
+
+- if a element is satisfying multiple media queries, later coming media query will override the previous one.
+
+
+
+*/
+
+
+
+body {
+    background-color: red;
+}
+
+/* 1. WE CAN ALSO MAKE IF LADDER(USING MAX-WIDTH OR MIN-WIDTH) INSTEAD OF DEFINING RANGE LIKE THIS */
+/*  OLDER SYNTAX  */
+/* @media (min-width: 400px) and (max-width: 600px) {
+    body {
+        background-color: green;
+    }
+} */
+
+/* NEWER SYNTAX */
+@media (400px <= width <= 600px) {
+    body {
+        background-color: green;
+    }
+}
+
+/* 2.  */
+
+/* @media (min-width: 600px) {                              can also write (width >= 600px)
+    body {
+        background-color: gold;
+    }
+} */
+
+
+/* 3. */
+/* BASED ON ORIENTATION
+@media (orientation: portrait) {
+    body {
+        background-color: gold;
+    }
+} */
+
+/* The default media type is 'all', which applies styles to all devices unless specified otherwise. 
+    If you don't specify a media type (like 'screen' or 'print'), the rules apply to all media. */
+@media screen and (max-width: 1024px) {
+     body {
+          background-color: blue;
+     }
+}
+
+

@@ -1,0 +1,100 @@
+/*
+
+TEXT STYLES
+
+color :         sets color of the text
+color : transparent -> hides the text
+
+background-color    : sets the background color of the box containing the element.
+text-align          : start/center/end   
+                        inherit  -> takes text-align of its parent.
+                        justify  -> some words have one space some has two to completely fill the screen line width 
+
+// defines line over, under etc.. on text
+text-decoration     : underline/overline/line-through/none
+text-decoration-color: red;
+
+text-transform      : uppercase/lowercase/capitalize
+
+// increases the height of the line. letter size dont increase. space between line increases.
+line-height         : 1rem
+
+text-shadow         : 10px 10px 20px red;   (horizontal drift, vertical drift, blurr radius, color)
+
+// TRICK : how to blur the text
+color: transparent
+text-shadow : 4px 4px 10px black;
+
+
+
+FONT STYLES
+
+font-families
+
+serif           -> default, contains sharp peekings
+sans-serif      -> removes sharp peekings
+
+all the fonts are either in one of these families.
+
+
+how to use new fonts from fonts.google.com
+
+METHOD 1
+<link>  - for html
+1. importing -> get the header link HTML and include the font-family header link (similar to import xyz)
+2. now use that font inside your css
+
+METHOD 2 (more prefered)
+@import  - for css
+
+1. copy the import link in you css
+2. now use that font inside your css
+
+web-safe fonts: universally installed fonts in the browser. no need to import. no need to write in ' '.
+non-web safe fonts: needed to be written in ''.
+
+
+
+
+
+
+
+
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&display=swap');
+
+body {
+    font-family: 'Silkscreen', Verdana, sans-serif;
+}
+
+h1 {
+    /* text-decoration: line-through;
+    text-decoration-line: underline;
+    text-decoration-color: aqua;
+    text-decoration-style: wavy; */
+    /* text-shadow: 4px 4px 10px black; */
+
+    text-transform: capitalize;
+    text-align: center;
+    text-decoration: underline red;
+    line-height: 2rem;
+    /* space between letters  */
+    letter-spacing: 0.1rem;   
+    /* space between words        */
+    word-spacing: 1rem;
+}
+
+p {
+
+    
+    /* includes fallbacks as well  */
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+    font-size: 1.2rem;
+    /* default value of font-weight is 400 */
+    font-weight: 400;
+
+    /* values normal/italic/obique(more italic) */
+    font-style: italic;
+}

@@ -1,0 +1,86 @@
+/*
+POSITION 
+
+position : static(default) / relative/absolute/fixed/sticky
+
+after defining poisiton you use these 4 for displacement - top, right, bottom, left
+    - top: 50 px   top se 50 px neeche/dur
+    - right: 50 px right se 50 px dur left side.
+    - think them as a margin space.
+
+static 
+    - dont affected by top, right , bottom left proeprty.
+
+Relative        wrt self
+    - its original position remains empty/ hold it space.
+    - have dispalcement with respect to its original position. give positive value moves it away from there./ dur.
+
+Fixed           w.r.t viewport
+    - dont hold its original space.
+    - floats over the page
+    - viewport se position fixed.  position doesnt change by scrolling.
+
+Absolute        w.r.t non-static parent.
+    - dont hold its original space. (absolutely not there)
+    - floats over the page
+    - positioned w.r.t neareset non-static parent (document itself if not found)
+
+sticky 
+    - position: sticky basically acts like position: relative until an element is scrolled beyond a specific offset, in which case it turns into position: fixed, causing the element to "stick" to its position instead of being scrolled out of view. It eventually gets unstuck as it gets scrolled back toward its original position.
+
+
+- in css z-index of child is higher than parent. means child can overlap parents.
+- position other than static accepts z-index. default value is 0, higher the z-index => more up it is.
+
+*/
+
+
+
+body {
+    color: white;
+}
+
+.container {
+    width: 300px;
+    height: 600px;
+    background-color: gainsboro;
+    margin: 100px;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+}
+
+.red {
+    position: relative;
+    background-color: red;
+    top: 100px;
+    left: 100px;
+}
+
+.green {
+    background-color: green;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 3;
+}
+
+.blue {
+    background-color: blue;
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    z-index: 2;
+}
+
+.purple {
+    background-color: purple;
+    position: sticky;
+    top: 50px
+}
+
+.spacer {
+    height: 300vh;
+}

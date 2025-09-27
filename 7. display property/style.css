@@ -1,0 +1,71 @@
+/*
+display : inline/block/inline-block/none;
+
+none -> removes from html itself.
+
+
+block -> blocks the flow of the content horizontally.
+you can set the width of the block element. even then it will block its space horizontally.
+ex: p, div, h, form, list-elements etc.
+
+inline -> ex: span, a tag
+        doesnt block horizontal space.
+        you cant define there width and height because they are auto-adjusted.
+        you can define margin/padding left and height but not the top and bottom margin/padding. (obvious)
+
+
+inline-block -> img
+        best of both worlds
+        behaves like inline but can define width & height.
+
+    
+CONVERT DEFAULT BLOCK TO INLINE or INLINE-BLOCK or vice versa by specifying the display value.
+- diplay : inline converts default block elements to inline
+*/
+
+
+* {
+    /* border: 1px solid red; */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+p {
+    color: red;
+    display: inline-block;
+    width: 300px;
+}
+
+a {
+    width: 400px;
+    margin: 40px;
+    display: inline;
+}
+
+img {
+    width: 100px;
+    display: none;
+}
+
+ul {
+    list-style: none;
+    text-align: end;
+    padding: 30px;
+    background-color: black;
+    color: white;
+}
+
+li {
+   display: inline; 
+   padding: 20px;
+}
+
+li:hover {
+    color: violet;
+    cursor: pointer;
+}

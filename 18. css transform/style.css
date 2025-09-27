@@ -1,0 +1,79 @@
+/*
+transform : 1. scale
+            2. skew
+            3. translate
+            4. rotate
+
+everything happens w.r.t default center.
+
+: scale(x, y) / scaleX(x) / scaleY(y) / scaleZ(z)
+
+    x = 1 (default 100%)   0.5 (50% of its own size)... same for y.
+
+
+: skew(x, y) / skewX(x)  / skewY(y) 
+
+    x = 20deg, 0deg
+
+
+: transalate(x, y) / transalteX(x) / translateY(y)
+
+    x = 10px, 20px  etc..     , 50%, -10px
+
+: rotate(20deg)   ->  default is z-direction around center
+
+    rotateX(x)  / rotateY(y)  / rotateZ(zdeg)
+
+- can use all at once
+
+transform : scale(0.1, 0.7) translate(10px, 20px) rotate(20deg);
+
+
+TRANSFORM ORIGIN
+    - helps in changing the origin around which transformation is happening.
+
+    top left bottom right center
+
+    transform-orign: top left   ->  second quandrant corner center ban jaega for everything.
+                     top        ->  top middle of the edge
+
+
+                     instead of using these direction you can give cordinate of center either in % or in pixel
+
+                     : x y
+                     : 50% 50%  (default)
+                     : 20% 10%
+                     : 20px  400px
+
+*/
+
+
+
+
+
+
+
+
+.container {
+    width: 400px;
+    height: 400px;
+    background-color: steelblue;
+    margin: 80px auto;
+}
+
+.box {
+    width: 200px;
+    height: 200px;
+    background-color: tomato;
+    font-size: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s ease;
+    transform-origin: 100px 200px;
+    animation: circle-in-hesitate 0.5s ease alternate;
+}
+
+.box:hover {
+    transform: rotate(45deg);
+}

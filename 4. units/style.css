@@ -1,0 +1,53 @@
+/*
+-- give no space between number and unit
+
+// RELATIVE
+em      :       xem -> means x times the size of the parent
+rem     :       xrem -> means x times the size of the root element(HTML), use it for font size.
+%       :       x% of the parent element (if width = 50% then 50% of the parent width)
+
+// ABSOLUTE
+px      
+vw      :       VIEW WIDTH xvw means x% of the view port(monitor size)
+vh      :       VIEW HEIGHT
+
+- screen size or page size is differnt that view port size. thats why we have scroll bar(horizontal and vertical)
+
+- font size should not be absolute because someone can change the size of the text using browser settings. hence it should be relative to other things in the browser.
+
+- rem = “root em”
+It is always relative to the root element (html) font-size, regardless of the parent.
+By default, most browsers set html { font-size: 16px }.
+
+1 em neednot be 16 pixel.
+only 1 em at root == 16 pixel.
+
+- Good practise -> define you font size in rem. 
+
+*/
+
+
+main {
+    border: 5px solid brown;
+    /* width: 50%; */
+    width: 25%;
+    
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    font-size: 1.5rem;
+}
+
+
+section {
+    border: 5px dashed green;
+    width: 50vw;
+}

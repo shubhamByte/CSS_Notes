@@ -1,0 +1,158 @@
+/*
+when you write display:flex  -> it stops being inline, block or inline-block. it starts acting as a flex.
+
+FLEX CONTAINER PROPERTIES: 
+
+1. flex-direction
+2. flex-wrap
+3. flex-flow
+4. justify-content
+5. align-content
+6. align-items
+7. gap
+
+display : flex; 
+
+-  flexbox is controlled inside-->out, but grid is controlled outside-->in. (talking about width)
+-  if you want to control the flexbox width outside-in similar to grid, use flex-basis.
+
+
+- makes them inline-like in main axis (without overflow maybe shrink if needed)
+- fills the whole cross-axis  (default is stretch in cross axis)
+
+
+- do sth around main-axis(default x)      => jusitfy  (ex: justify-content)
+- do sth around cross-axis(default y)     => align      (ex: align-content, align-items)
+
+- content => distributes excess spacing so that items takes whole axis.
+- items   => for positioning of all items.
+- self    => for positioning of single item.
+
+--------------------------
+
+1. flex-direction : row(default)/column/row-reverse(starts from right edge => 1 goes closest to it)/column-reverse
+
+2. flex-wrap : no-wrap(default)/wrap/ wrap-reverse(extra goes in up- row instead of down)
+    - wrap => starts wrapping when the parent box becomes smaller enough not to fit the flex-items. flex-items dont shrink.
+
+3. flex-flow : flex-wrapValue flex-directionValue;
+    - shortcut for flex-wrap and flex-direction
+
+4. gap : 10px
+    - creates gap between different flex-items 10px both horizontally and vertically.
+    - dont cerate gap beteween parent container and flex-items
+
+    short for row-gap: 10px and col-gap: 10px (gaps between different columns)
+
+
+---------
+
+5. Justify-content : distributes spacing between the content in whole x-axis.
+            flex-start, center, flex-end      (dont use left or right.. use start end because of urdu.. think)
+            space-between, space-around, space-evenly
+            (no space with parent border , half space with parent border, full space with parent border)
+
+gap property have precedence over justify-content. if gap defined, then justify-contnet will distribute left space between border and closet element only.
+
+6. align-content :  works over lines (need more than one line)
+                    default value is stretch (normal but works like stretch)
+
+
+
+7. align-items :  works on items
+    - stretch(default)  items take the whole parent height.
+    - center            takes there natural height, get aligned at center
+    - flex-start        takes there natural height, and get aligned at start
+    - flex-end          takes there natural height, and get aligned at end
+
+
+For centering elements -> justify-content: center and align-items: center
+
+====================================================================================================
+
+
+FLEX CHILD PROPERTIES:
+
+1. order                (default 0) 
+2. flex-grow            (default 0 => doesnt grow at all)
+3. flex-shrink          (default 1 => all shrink at constant rate)
+4. flex-basis
+5. flex
+6. align-self
+
+
+
+
+1. order 
+    - all have default value 0. lower the value first it comes.
+    - if values are same, one which comes first in html code will come first.
+
+2. flex-grow
+    - all have default value of 0, doesnt grow when parent size changes.
+    - 2 will grow at the double rate than 1.
+    - if everyone has flex-grow 0 and someone has flex-grow 1, it will take all the extra space.
+
+3. flex-shrink
+    - default value of all is 1, all shrink at constant rate.
+    - 0 means doesnt shrink at all
+    - 2 shrink at the doulbe rate than 1.
+
+4. flex-basis
+    - defines size around main axis (width around x-axis if direction is row) of the flex-item it takes in starting.
+    flex-basis: 200px or 25%;
+    - used when you want to give individual width to a flex-item.
+
+5. flex
+    - shortcut for flex-grow + flex-shrink + flex-basis  
+    - flex: 0 0 25%;
+
+6. align-self
+    - flex-start/flex-end/center/stretch
+    - exactly same as align-items but for only one item.
+    - one flex-item align across cross axis
+
+*/
+
+
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    height: 400px;
+    border: 2px solid red;
+    display: flex;
+    /* flex-direction: column-reverse; */
+    /* flex-wrap: wrap-reverse; */
+    /* gap: 10px; */
+    /* row-gap: 10px;
+    column-gap: 20px; */
+    flex-flow: row;
+    /* justify-content: space-around; */
+    /* justify-content: flex-end; */
+    justify-content: center;
+    /* align-items: center; */
+    align-items: center;
+    align-content: space-evenly;
+}
+
+.box {
+    border: 2px solid green;
+    width: 80px;
+}
+
+#box-1 {
+    /* order: 1;
+    flex-grow: 1;
+    flex-shrink: 2; */
+    /* flex-basis: 200px; */
+}
+
+#box-3 {
+    flex: 0 2 200px;
+    align-self: stretch;
+}
+
+#box-4 {
+    /* flex-shrink: 3; */
+}
